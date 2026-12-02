@@ -1,9 +1,15 @@
 #include <stdio.h>
+#include <time.h>
+#include <math.h>
 #include "pilha.h"
 
 int main(int argc, char *argv[]) {
-	int temp;
-	int opcao;
+	int temp, opcao, quantidade;
+	double start, finish, elapsed;
+
+	printf("\nDigite a quantidade de elementos para testar: ");
+	scanf("%d", &quantidade);
+
 	inicializar();
 
 	do {
@@ -13,8 +19,7 @@ int main(int argc, char *argv[]) {
 		printf("\n2. Inserir");
 		printf("\n3. Remover");
 		printf("\n4. Imprimir");
-		printf("\n5. Realizar teste completo da pilha");
-		printf("\n8. Sair");
+		printf("\n5. Sair");
 		printf("\nDigite a opcao desejada: ");
 		
 		//ler a opcao desejada pelo usuario
@@ -26,34 +31,87 @@ int main(int argc, char *argv[]) {
 				inicializar();
 				break;
 			case 2:
-				printf("Digite o numero: ");
-				scanf("%d", &temp);
-				push(temp);
+				// Validacao de quantidade de elementos
+				if (quantidade < 0 || quantidade > TAM_MAX) {
+					printf("\nDigite uma quantidade valida.\n");
+
+					break;
+				}
+
+				// Guardando o valor do clock antes de executar as chamadas da funcao
+				start = (double) clock();
+
+				// Laco for que insere a quantidade de elementos desejados
+				for (int i = 0; i < quantidade; i++) {
+					temp = obterDado();
+
+					push(temp);
+
+					exibirDado(temp);
+				}
+
+				// Guardando o valor do clock após executar as chamadas da funcao
+				finish = (double) clock();
+
+				// Calculando a diferenca de clocks entre o depois e antes das chamadas
+				elapsed = finish - start;
+
+				// Imprimindo na tela, a quantidade de clocks gastos
+				printf("\nForam utilizados %.2f clocks", elapsed);
+
 				break;
 			case 3:
-				temp = pop();
-				printf("\nNumero removido: %d", temp);
+				// Validacao de quantidade de elementos
+				if (quantidade < 0 || quantidade > TAM_MAX) {
+					printf("\nDigite uma quantidade valida.\n");
+
+					break;
+				}
+
+				// Guardando o valor do clock antes de executar as chamadas da funcao
+				start = (double) clock();
+
+				// Laco for que insere a quantidade de elementos desejados
+				for (int i = 0; i < quantidade; i++) {
+					temp = pop();
+
+					exibirDado(temp);
+				}
+
+				// Guardando o valor do clock após executar as chamadas da funcao
+				finish = (double) clock();
+
+				// Calculando a diferenca de clocks entre o depois e antes das chamadas
+				elapsed = finish - start;
+
+				// Imprimindo na tela, a quantidade de clocks gastos
+				printf("\nForam utilizados %.2f clocks", elapsed);
+				
 				break;
 			case 4:
+				// Guardando o valor do clock antes de executar as chamadas da funcao
+				start = (double) clock();
+
 				imprimir();
+
+				// Guardando o valor do clock após executar as chamadas da funcao
+				finish = (double) clock();
+
+				// Calculando a diferenca de clocks entre o depois e antes das chamadas
+				elapsed = finish - start;
+
+				// Imprimindo na tela, a quantidade de clocks gastos
+				printf("\nForam utilizados %.2f clocks", elapsed);
+
 				break;
 			case 5:
-				testar1_VaziaPilha();
-				testar3_RemoverPilha();
-				testar4_RemoverPilha(1);
-				testar4_RemoverPilha(2);
-				testar4_RemoverPilha(3);
-				testar4_RemoverPilha(4);
-				testar4_RemoverPilha(5);
-				testar4_RemoverPilha(6);
-				break;
-			case 8:
 				printf("Encerrando o programa...");
+
 				break;
 			default:
 				printf("\nOpcao invalida. Escolha um numero valido de opcao.");
 		}
 		
-	} while(opcao != 8);
+	} while(opcao != 5);
 }
 

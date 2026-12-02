@@ -1,9 +1,31 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
+#include <math.h>
 #include "pilha.h"
 
 void inicializar() {
 	p.topo = NULL;
+}
+
+// Funcoes para o trabalho de clocks
+int numeroAleatorio(int low, int high) {
+	int k;
+	double d;
+
+	d = (double) rand () / ((double) RAND_MAX + 1);
+	
+	k = d * (high - low + 1);
+
+	return low + k;
+}
+
+int obterDado() {
+	return numeroAleatorio(0, TAM_MAX);
+}
+
+void exibirDado(int p) {
+	printf("\nElemento: %i", p);
 }
 
 int verificarVazia() {
@@ -87,54 +109,4 @@ int pop() {
 	else {
 		printf("\nA pilha estah vazia.\n");
 	}
-}
-
-
-//Funcoes para testes automatizados
-void emitirResultado(int resultado) {
-	if(resultado) 
-		printf("\nGREEN: Passou!");
-	else printf("\nRED: Nao passou!");
-}
-
-void testar1_VaziaPilha(){
-	printf("\nTeste 1: Este teste irah verificar a pilha vazia");
-	inicializar();
-	if(verificarVazia()) {
-		emitirResultado(1);
-	} else emitirResultado(0);
-}
-
-void testar3_RemoverPilha(){
-	int removido = 0;
-	printf("\nTeste 3: Este teste irah tentar remover de uma pilha vazia");
-	inicializar();
-	removido = pop();
-	if(verificarVazia())
-		emitirResultado(1);
-	else emitirResultado(0);
-}
-
-void testar4_RemoverPilha(int quant){
-	int removido = 0, i, numeros[quant];
-	printf("\nTeste 4: Este teste irah inserir %d elemento na pilha e remove-lo, deixando a pilha vazia", quant);
-	for(i = 0; i < quant; i++)
-		numeros[i] = i+1;
-	
-	inicializar();
-	for(i = 0; i < quant; i++) {
-		push(numeros[i]);
-	}
-	
-	for(i = 0; i < quant; i++) {
-		removido = pop();
-		if(removido != numeros[quant-i-1]) {
-			emitirResultado(0);
-			return;
-		}
-	}
-	//verifica se a pilha ficou vazia
-	if(verificarVazia())
-		emitirResultado(1);
-	else emitirResultado(0);
 }

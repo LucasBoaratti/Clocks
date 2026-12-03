@@ -1,3 +1,5 @@
+#define TAM_MAX 50000
+
 typedef struct _No {
     int dado;
     struct _No *proximo;
@@ -10,12 +12,10 @@ typedef struct _Fila {
 Fila f;
 
 void inicializar();
+int numeroAleatorio(int low, int high);
+int obterDado();
+void exibirDado(int p);
 int verificarVazia();
 void inserir(int numero);
 void imprimir();
 int remover();
-
-//Funcoes para testes automatizados
-void testar1_VaziaFila();
-void testar3_RemoverFila();
-void testar4_RemoverFila(int quant);

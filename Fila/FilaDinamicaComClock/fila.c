@@ -1,10 +1,32 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
+#include <math.h>
 #include "fila.h"
 
 void inicializar() {
 	f.fim = NULL;
 	f.inicio = NULL;
+}
+
+// Funcoes para o trabalho de clocks
+int numeroAleatorio(int low, int high) {
+	int k;
+	double d;
+
+	d = (double) rand () / ((double) RAND_MAX + 1);
+	
+	k = d * (high - low + 1);
+
+	return low + k;
+}
+
+int obterDado() {
+	return numeroAleatorio(0, TAM_MAX);
+}
+
+void exibirDado(int p) {
+	printf("\nElemento: %i", p);
 }
 
 int verificarVazia() {
@@ -58,7 +80,7 @@ void imprimir() {
  	    //enquanto nao chegar no fim
 		while (aux != NULL) {
 			//imprimir o dado do noh apontado por aux
-			printf("%d ", aux->dado);
+			printf("%d \n", aux->dado);
 	        
 			//vai para o proximo noh
 			aux = aux->proximo;

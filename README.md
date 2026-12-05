@@ -20,21 +20,40 @@ Obs: as anotações de cada bateria de teste e das médias, estão no [Relatóri
 
 ```text
 Clocks/
-├── FilaComClock/ # Testes da fila
-|   ├── .vscode 
-|   ├── main.c 
-|   ├── fila.c 
-|   └── fila.h 
-├── ListaComClock/ # Testes da lista
-|   ├── .vscode 
-|   ├── main.c 
-|   ├── lista.c 
-|   └── lista.h 
-├── PilhaComClock/ # Testes da pilha
-|   ├── .vscode 
-|   ├── main.c 
-|   ├── pilha.c 
-|   └── pilha.h 
+├── Fila/
+|   ├── FilaComClock/ # Teste da fila com memória estática com clock
+|   |   ├── .vscode 
+|   |   ├── main.c 
+|   |   ├── fila.c 
+|   |   └── fila.h 
+|   └── FilaDinâmicaComClock/ # Teste da fila com memória dinâmica com clock
+|       ├── .vscode 
+|       ├── main.c 
+|       ├── fila.c 
+|       └── fila.h 
+├── Lista/
+|   ├── ListaComClock/ # Teste da lista com memória estática com clock
+|   |   ├── .vscode 
+|   |   ├── main.c 
+|   |   ├── lista.c 
+|   |   └── lista.h 
+|   └── ListaDinâmicaComClock/ # Teste da lista com memória dinâmica com clock
+|       ├── .vscode 
+|       ├── main.c 
+|       ├── lista.c 
+|       └── lista.h 
+├── Pilha/
+|   ├── PilhaComClock/ # Teste da pilha com memória estática com clock
+|   |   ├── .vscode 
+|   |   ├── main.c 
+|   |   ├── pilha.c 
+|   |   └── pilha.h 
+|   └── PilhaDinâmicaComClock/ # Teste da pilha com memória dinâmica com clock
+|       ├── .vscode 
+|       ├── main.c 
+|       ├── pilha.c 
+|       └── pilha.h 
+├── README.md # Instruções e informações sobre o projeto
 └── Relatório.docx # Explicação e tabelas com cada bateria de teste da pilha, fila e lista.
 ```
 
